@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <!-- INTERCEPTOR DE ADVERTENCIAS -->
+    <script>
+        const originalWarn = console.warn;
+        console.warn = function (...args) {
+            if (args[0] && typeof args[0] === 'string' && args[0].includes('cdn.tailwindcss.com')) return;
+            originalWarn.apply(console, args);
+        };
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- 1. CONFIGURACIÓN SEO Y METADATOS -->
+    <title>Climafont | Aire Acondicionado Elche | Instalación y Reparación</title>
+    <meta name="description" content="¿Calor en Elche? ❄️ En Climafont instalamos, reparamos y limpiamos tu aire acondicionado con garantía. ¡Presupuesto GRATIS sin compromiso!">
+    <meta name="keywords" content="aire acondicionado Elche, Climafont, instalación aire acondicionado Elche, reparación aire acondicionado Elche, carga de gas Elche, instalador RITE Elche">
+    <link rel="canonical" href="https://climafont.com/">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Climafont | Aire Acondicionado Elche" />
+    <meta property="og:description" content="¿Tu aire no enfría o necesitas una nueva instalación? Servicio técnico profesional en Elche con presupuestos cerrados y garantía." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://climafont.com/" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Climafont" />
+
+    <!-- Fuentes e Iconos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F62FE',
+                        secondary: '#1E293B',
+                        surface: '#F8FAFC',
+                        accent: '#2563EB',
+                        customText: '#111827',
+                        muted: '#6B7280'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+
+    <!-- 2. DATOS ESTRUCTURADOS (SCHEMA.ORG) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HVACBusiness",
+      "name": "Climafont",
+      "alternateName": "Climafont",
+      "id": "https://climafont.com/#organization",
+      "url": "https://climafont.com/",
+      "telephone": "+34609672770",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Elche",
+        "addressRegion": "Alicante",
+        "addressCountry": "ES"
+      },
+      "areaServed": ["Elche", "Alicante", "Santa Pola", "Crevillente", "Aspe"]
+    }
+    </script>
+</head>
+<body class="font-sans bg-white text-customText antialiased">
+
+    <!-- MENU DE NAVEGACIÓN -->
+    <header class="fixed top-0 w-full z-50 transition-all duration-300 border-b border-transparent glass">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 font-bold text-xl tracking-tight text-secondary">
+                <span class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white">
+                    <i data-lucide="snowflake" class="w-5 h-5"></i>
+                </span>
+                Clima<span class="text-primary font-semibold">font</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-secondary/80">
+                <a href="#services" class="hover:text-primary transition-colors">Servicios</a>
+                <a href="#about" class="hover:text-primary transition-colors">Nosotros</a>
+                <a href="#why-choose-us" class="hover:text-primary transition-colors">Ventajas</a>
+                <a href="#faq" class="hover:text-primary transition-colors">Preguntas</a>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-4">
+                <a href="tel:+34609672770" class="text-sm font-semibold text-secondary hover:text-primary transition-colors flex items-center gap-1.5">
+                    <i data-lucide="phone" class="w-4 h-4 text-primary"></i> 609 67 27 70
+                </a>
+                <a href="#contact" class="px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold shadow-sm hover:bg-accent transition-all">
+                    Presupuesto Gratis
+                </a>
+            </div>
+
+            <button id="menu-btn" class="md:hidden p-2 text-secondary" aria-label="Abrir menú">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-white border-b border-gray-100 flex flex-col p-6 gap-4 shadow-xl">
+            <a href="#services" class="text-lg font-medium text-secondary">Servicios</a>
+            <a href="#about" class="text-lg font-medium text-secondary">Nosotros</a>
+            <a href="#faq" class="text-lg font-medium text-secondary">Preguntas</a>
+            <hr class="border-gray-100 my-2">
+            <a href="tel:+34609672770" class="w-full py-3 rounded-xl bg-surface text-center font-bold text-secondary flex items-center justify-center gap-2">
+                <i data-lucide="phone" class="w-4 h-4 text-primary"></i> 609 67 27 70
+            </a>
+            <a href="#contact" class="w-full py-3 rounded-xl bg-primary text-white text-center font-bold shadow-md">
+                Solicitar Presupuesto
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-secondary pt-20">
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-25 transform scale-105" 
+             style="background-image: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=1920');"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-secondary/90 via-secondary/60 to-white"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center py-12">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-primary/20 text-blue-400 backdrop-blur-md border border-blue-500/30 mb-6 reveal">
+                <i data-lucide="shield" class="w-3.5 h-3.5"></i> Climafont • Técnicos Autorizados en Elche
+            </span>
+            
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight reveal">
+                Aire Acondicionado en Elche<br>
+                <span class="bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">Tu Confort en Manos de Profesionales</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed reveal">
+                Instalación, reparación y mantenimiento de climatización. Olvídate del calor con un servicio técnico rápido, limpio y garantizado por escrito en Elche y alrededores.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center reveal">
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-primary text-white font-bold shadow-lg hover:bg-accent transition-all text-center text-sm tracking-wide">
+                    ¡Presupuesto Gratis Ahora!
+                </a>
+                <a href="tel:+34609672770" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 text-white font-semibold backdrop-blur-md border border-white/20 hover:bg-white/20 transition-all text-center flex items-center justify-center gap-2 text-sm">
+                    <i data-lucide="phone" class="w-4 h-4 text-primary"></i> Llamar al 609 67 27 70
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section id="about" class="py-24 bg-surface">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="relative reveal">
+                <div class="absolute -inset-4 bg-primary/10 rounded-3xl transform -rotate-1"></div>
+                <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&q=80&w=800" alt="Técnico Climafont" class="relative z-10 rounded-2xl shadow-xl w-full object-cover h-[450px]">
+            </div>
+            <div class="space-y-6 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary tracking-tight">
+                    Climafont: Climatización Honesta y Eficiente en Elche
+                </h2>
+                <div class="text-muted space-y-4 leading-relaxed text-sm sm:text-base">
+                    <p>
+                        En <strong>Climafont</strong> sabemos que el verano en el Baix Vinalopó no da tregua. Contar con un aire acondicionado que rinda al 100% sin disparar tu factura de la luz es vital para el bienestar de tu familia o la marcha de tu negocio.
+                    </p>
+                    <p>
+                        Como técnicos autorizados, ofrecemos soluciones reales y transparentes. Nos encargamos de todo el proceso de climatización con total profesionalidad: desde calcular las frigorías exactas que requiere tu espacio hasta solucionar fallos complejos en placas electrónicas o compresores.
+                    </p>
+                    <p class="border-l-4 border-primary pl-4 italic bg-white py-3 pr-2 rounded-r-xl shadow-sm">
+                        <strong>Nuestra prioridad es tu tranquilidad:</strong> Trabajamos con presupuestos totalmente cerrados antes de empezar, garantizamos limpieza absoluta tras cada intervención y te ofrecemos asistencia rápida cuando más lo necesitas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-secondary mb-4">Servicios Profesionales de Climatización</h2>
+                <p class="text-base text-muted">Soluciones rápidas y definitivas para cualquier necesidad de tu aire acondicionado.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Tarjeta 1 -->
+                <div class="p-8 bg-surface rounded-3xl border border-gray-100 shadow-sm flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-6">
+                            <i data-lucide="air-vent" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary mb-3">Instalación de Equipos</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Montaje experto de sistemas split, multi-split y aire acondicionado por conductos. Te asesoramos para elegir la máquina con la mejor eficiencia energética (A++ o A+++) de marcas líderes como Daikin, Mitsubishi o Fujitsu.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="p-8 bg-surface rounded-3xl border border-gray-100 shadow-sm flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-6">
+                            <i data-lucide="wrench" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary mb-3">Reparación de Averías</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            ¿Tu aire no enfría, gotea o hace ruidos extraños? Diagnosticamos de inmediato el fallo (compresores, ventiladores, fugas o electrónica) y lo reparamos usando repuestos originales para alargar la vida útil de tu equipo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="p-8 bg-surface rounded-3xl border border-gray-100 shadow-sm flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-6">
+                            <i data-lucide="droplet" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary mb-3">Localización de Fugas y Gas</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            No nos limitamos a recargar el gas. Primero localizamos la microfuga en las tuberías de cobre mediante herramientas de presión, la sellamos con soldadura y realizamos la carga exacta de gas ecológico (R32 o R410A).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VENTAJAS -->
+    <section id="why-choose-us" class="py-24 bg-surface">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary tracking-tight">¿Por qué confiar en Climafont?</h2>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden reveal">
+                <div class="hidden sm:grid grid-cols-3 bg-secondary text-white font-semibold text-sm p-4">
+                    <div class="col-span-1">Tu Garantía como Cliente</div>
+                    <div class="col-span-2 pl-4">¿Cómo trabajamos?</div>
+                </div>
+                <div class="divide-y divide-gray-100">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 p-6 text-sm">
+                        <div class="font-bold text-secondary flex items-center gap-2 mb-2 sm:mb-0">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-primary"></i> Homologación RITE
+                        </div>
+                        <div class="col-span-2 text-muted sm:pl-4">
+                            Técnicos frigoristas certificados por industria bajo las siglas de nuestra empresa técnica **Climafont**. Máxima seguridad legal y técnica.
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 p-6 text-sm">
+                        <div class="font-bold text-secondary flex items-center gap-2 mb-2 sm:mb-0">
+                            <i data-lucide="calculator" class="w-4 h-4 text-primary"></i> Precios Sin Sorpresas
+                        </div>
+                        <div class="col-span-2 text-muted sm:pl-4">
+                            Presupuesto cerrado previo y por escrito. Sabrás el importe exacto antes de que apretemos el primer tornillo.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="faq" class="py-24 bg-surface">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary tracking-tight">Preguntas Frecuentes</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-item border border-gray-100 rounded-2xl shadow-sm bg-white overflow-hidden reveal">
+                    <button class="faq-trigger w-full flex justify-between items-center p-6 text-left font-bold text-secondary hover:text-primary transition-colors text-sm sm:text-base">
+                        <span>¿Qué tipo de garantías y acreditaciones tenéis?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-muted transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden p-6 pt-0 text-sm text-muted leading-relaxed border-t border-gray-50">
+                        Somos una empresa autorizada. **Climafont** es el nombre técnico oficial bajo el cual estamos registrados ante el Ministerio de Industria y en nuestra ficha de Google Maps para garantizar la máxima seguridad en cada instalación.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO Y MAPA OPTIMIZADO -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <div class="space-y-8 reveal">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-secondary tracking-tight">Solicita tu Presupuesto</h2>
+                    <p class="text-muted mt-2">Llámanos o escríbenos por WhatsApp. Atendemos consultas en Elche y alrededores rápido.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 p-4 bg-surface rounded-xl shadow-sm">
+                        <div class="w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center shrink-0">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-muted">Teléfono Directo</p>
+                            <a href="tel:+34609672770" class="font-bold text-secondary hover:text-primary transition-colors">609 67 27 70</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 bg-surface rounded-xl shadow-sm">
+                        <div class="w-10 h-10 bg-[#25D366]/10 text-[#25D366] rounded-lg flex items-center justify-center shrink-0">
+                            <i data-lucide="message-square" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-muted">WhatsApp Express</p>
+                            <a href="https://wa.me/34609672770" target="_blank" rel="noopener noreferrer" class="font-bold text-secondary hover:text-[#25D366] transition-colors">Iniciar Chat Ahora</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAPA -->
+                <div class="w-full h-60 rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+                    <iframe src="https://maps.google.com/maps?q=Climafont%20Elche&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                            class="w-full h-full border-0" 
+                            allowfullscreen="" 
+                            loading="lazy"
+                            allow="geolocation"
+                            referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Formulario conectado a WhatsApp -->
+            <div class="bg-surface p-8 rounded-3xl shadow-xl border border-gray-100 reveal">
+                <form id="form-presupuesto" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-secondary mb-1.5">Nombre</label>
+                        <input type="text" id="ins-nombre" required class="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 text-sm focus:outline-none focus:border-primary" placeholder="Ej. Juan Pérez">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-secondary mb-1.5">Teléfono</label>
+                        <input type="tel" id="ins-telefono" required class="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 text-sm focus:outline-none focus:border-primary" placeholder="Ej. 600000000">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-secondary mb-1.5">¿Qué necesitas?</label>
+                        <textarea rows="3" id="ins-mensaje" required class="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 text-sm focus:outline-none focus:border-primary" placeholder="Cuéntanos brevemente..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-xl bg-primary hover:bg-accent text-white font-bold transition-all text-sm flex items-center justify-center gap-2">
+                        <i data-lucide="message-square" class="w-4 h-4"></i> Enviar Solicitud por WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-secondary text-white py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 text-center text-xs text-muted space-y-2">
+            <p class="font-bold text-sm text-white">Climafont Climatización</p>
+            <p>Servicios de aire acondicionado profesionales en Elche y provincia de Alicante.</p>
+            <p class="pt-4">&copy; 2026 Climafont. Todos los derechos reservados. Técnicos Instaladores RITE.</p>
+        </div>
+    </footer>
+
+    <!-- Botón flotante WhatsApp -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <a href="https://wa.me/34609672770" target="_blank" rel="noopener noreferrer" class="p-4 bg-[#25D366] text-white shadow-xl rounded-full hover:scale-110 transition-transform flex items-center justify-center" aria-label="WhatsApp">
+            <svg class="w-6 h-6 fill-current text-white" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.863-9.855.001-2.633-1.02-5.107-2.875-6.964C16.598 1.928 14.133.91 11.501.91c-5.442 0-9.866 4.422-9.87 9.857-.001 1.72.463 3.398 1.343 4.873l-.994 3.634 3.73-.978zm11.567-7.292c-.3-.15-1.771-.873-2.042-.972-.27-.1-.466-.15-.66.15-.194.3-.75.944-.919 1.138-.17.194-.339.219-.639.069-1.219-.611-2.011-1.086-2.754-2.36-.195-.335-.195-.548-.047-.697.133-.133.3-.349.45-.523.15-.174.2-.3.3-.5.1-.2.05-.375-.025-.524-.075-.15-.66-1.591-.904-2.177-.238-.57-.479-.492-.66-.502-.17-.008-.364-.01-.559-.01-.195 0-.514.073-.782.366-.269.293-1.024 1.001-1.024 2.441 0 1.439 1.047 2.83 1.192 3.025.145.195 2.06 3.146 4.991 4.414.697.302 1.242.483 1.666.617.7.223 1.338.192 1.843.117.563-.083 1.771-.724 2.02-.1423.249-.701.249-1.301.174-1.424-.075-.124-.27-.198-.57-.349z"/></svg>
+        </a>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        lucide.createIcons();
+
+        // Automatización del Formulario hacia WhatsApp
+        document.getElementById('form-presupuesto').addEventListener('submit', function(event) {
+            event.preventDefault(); // Detiene el envío clásico de recarga de página
+            
+            // Recogemos la información escrita por el cliente
+            const nombre = document.getElementById('ins-nombre').value;
+            const telefono = document.getElementById('ins-telefono').value;
+            const mensaje = document.getElementById('ins-mensaje').value;
+            
+            // Diseñamos el mensaje de texto limpio y profesional
+            const textoWhatsApp = `¡Hola Climafont! He rellenado el formulario de presupuesto en la web:\n\n` +
+                                  `👤 *Nombre:* ${nombre}\n` +
+                                  `📞 *Teléfono:* ${telefono}\n` +
+                                  `💬 *Consulta:* ${mensaje}`;
+            
+            // Encriptamos el texto para que la URL del navegador lo entienda
+            const textoEncriptado = encodeURIComponent(textoWhatsApp);
+            
+            // Creamos el enlace directo a tu número de teléfono
+            const enlaceFinal = `https://wa.me/34609672770?text=${textoEncriptado}`;
+            
+            // Abre WhatsApp en una pestaña nueva con toda la información escrita
+            window.open(enlaceFinal, '_blank');
+        });
+
+        // Menu móvil
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        // Efecto scroll header
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('shadow-md', 'border-gray-100');
+            else header.classList.remove('shadow-md', 'border-gray-100');
+        });
+
+        // FAQs
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                trigger.nextElementSibling.classList.toggle('hidden');
+            });
+        });
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.05 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
